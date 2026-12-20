@@ -1,0 +1,90 @@
+Sites: 3093 (erosion = 1393, non-erosion = 1700)
+
+===== d_HCA =====
+[HCA] best params: {'max_depth': 7, 'min_impurity_decrease': np.float64(0.0051332400276928045), 'min_samples_leaf': 13, 'min_samples_split': 32}
+[HCA] best CV recall: 0.8851
+[HCA] confusion matrix [[TN FP][FN TP]]:
+[[173 167]
+ [ 22 257]]
+              precision    recall  f1-score   support
+
+ Non-erosion       0.89      0.51      0.65       340
+     Erosion       0.61      0.92      0.73       279
+
+    accuracy                           0.69       619
+   macro avg       0.75      0.71      0.69       619
+weighted avg       0.76      0.69      0.68       619
+
+[HCA] specificity 0.509  ROC AUC 0.79763
+feature  importance  relative_importance
+  FO_FO       0.532                1.000
+  FA_NV       0.333                0.626
+  FA_FA       0.087                0.163
+  NV_NV       0.047                0.089
+  FO_HS       0.000                0.000
+
+===== d_B100 =====
+[B100] best params: {'max_depth': 7, 'min_impurity_decrease': np.float64(0.0051332400276928045), 'min_samples_leaf': 13, 'min_samples_split': 32}
+[B100] best CV recall: 0.7065
+[B100] confusion matrix [[TN FP][FN TP]]:
+[[249  91]
+ [ 75 204]]
+              precision    recall  f1-score   support
+
+ Non-erosion       0.77      0.73      0.75       340
+     Erosion       0.69      0.73      0.71       279
+
+    accuracy                           0.73       619
+   macro avg       0.73      0.73      0.73       619
+weighted avg       0.73      0.73      0.73       619
+
+[B100] specificity 0.732  ROC AUC 0.80446
+feature  importance  relative_importance
+  FA_NV       0.631                1.000
+  FA_FA       0.323                0.512
+  NV_NV       0.046                0.073
+  FO_HS       0.000                0.000
+  FO_WA       0.000                0.000
+
+Repeated cross-validation (10 x 5 folds)
+               model  auc_mean  auc_sd  recall  specificity  precision  accuracy
+ HCA_25_transitions     0.783   0.015   0.884        0.515      0.601     0.681
+      HCA_2010_only     0.753   0.018   0.696        0.629      0.626     0.659
+      HCA_area_only     0.583   0.015   0.243        0.914      0.703     0.612
+B100_25_transitions     0.801   0.014   0.655        0.824      0.756     0.748
+     B100_2010_only     0.801   0.015   0.685        0.813      0.750     0.755
+HCA - B100 | AUC: diff -0.017, corrected t-test p = 0.093
+HCA - B100 | recall: diff +0.229, corrected t-test p = 0.000
+HCA - B100 | specificity: diff -0.309, corrected t-test p = 0.000
+HCA - B100 | precision: diff -0.155, corrected t-test p = 0.000
+HCA - B100 | accuracy: diff -0.067, corrected t-test p = 0.000
+
+Bootstrap AUC differences (out-of-fold)
+             model_a             model_b  auc_diff_mean  ci95_low  ci95_high
+ HCA_25_transitions B100_25_transitions         -0.014    -0.031      0.003
+ HCA_25_transitions       HCA_2010_only          0.034     0.018      0.050
+B100_25_transitions      B100_2010_only         -0.008    -0.019      0.004
+
+[HCA] permutation importance (AUC decrease):
+FO_FO    0.111
+FA_FA    0.110
+FA_NV    0.108
+NV_NV    0.036
+FO_HS    0.000
+[HCA] root split frequency over 200 bootstrap refits: {'FO_FO': 0.82, 'FA_NV': 0.18}
+
+[B100] permutation importance (AUC decrease):
+FA_NV    0.190
+FA_FA    0.143
+NV_NV    0.064
+FO_HS    0.000
+FO_WA    0.000
+[B100] root split frequency over 200 bootstrap refits: {'FA_NV': 1.0}
+
+HCA area by class (ha; 0 = non-erosion, 1 = erosion)
+         mean  median
+Class               
+0      51.80    0.26
+1      25.32    0.35
+
+All outputs written to: results/

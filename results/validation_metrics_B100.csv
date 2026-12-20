@@ -1,0 +1,14 @@
+metric,value
+TP,204.0
+FN,75.0
+FP,91.0
+TN,249.0
+accuracy,0.7318255250403877
+precision_erosion,0.6915254237288135
+recall_erosion,0.7311827956989247
+specificity,0.7323529411764705
+f1_erosion,0.710801393728223
+roc_auc,0.8044592030360531
+cv_recall_best,0.7064719427948127
+n_train_test,2474.0
+n_validation,619.0

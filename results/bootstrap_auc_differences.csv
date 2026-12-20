@@ -1,0 +1,4 @@
+model_a,model_b,auc_diff_mean,ci95_low,ci95_high
+HCA_25_transitions,B100_25_transitions,-0.014,-0.031,0.003
+HCA_25_transitions,HCA_2010_only,0.034,0.018,0.05
+B100_25_transitions,B100_2010_only,-0.008,-0.019,0.004
