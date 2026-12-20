@@ -1,6 +1,6 @@
 # Land-cover transitions and linear erosion in urban areas: interpretable CART workflow
 
-Code and data for the manuscript *Land-cover transitions within hydrological contributing areas and linear erosion in urban areas of São Paulo State, Brazil: an interpretable decision-tree approach* (Olivatto and Di Lollo; submitted).
+Code and data for the manuscript *Linear erosion and land-cover transitions within hydrological contribution areas: an interpretable decision-tree approach* (Olivatto and Di Lollo; submitted).
 
 The workflow asks two questions about linear erosion (rills and gullies) in urban and peri-urban areas:
 
