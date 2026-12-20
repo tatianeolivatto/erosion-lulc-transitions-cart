@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this repository."
+title: "Code and data for: Land-cover transitions within hydrological contributing areas and linear erosion in urban areas of Sao Paulo State, Brazil"
+type: software
+authors:
+  - family-names: Olivatto
+    given-names: Tatiane Ferreira
+    orcid: "https://orcid.org/0000-0002-5770-7088"
+    affiliation: "Federal University of Sao Carlos (UFSCar)"
+  - family-names: Di Lollo
+    given-names: Jose Augusto
+    orcid: "https://orcid.org/0000-0002-6703-5377"
+    affiliation: "Sao Paulo State University (UNESP)"
+repository-code: "https://github.com/tatianeolivatto/REPOSITORY-NAME"
+license: MIT
+# After archiving a release on Zenodo, add:  doi: "10.5281/zenodo.XXXXXXX"
