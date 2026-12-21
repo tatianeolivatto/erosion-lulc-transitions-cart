@@ -1,6 +1,6 @@
 # Land-cover transitions and linear erosion in urban areas: interpretable CART workflow
 
-Code and data for the manuscript *Linear erosion and land-cover transitions within hydrological contribution areas: an interpretable decision-tree approach* (Olivatto and Di Lollo; submitted).
+Code and data for the manuscript *Land-cover transitions within hydrological contributing areas and linear erosion in urban areas of São Paulo State, Brazil: an interpretable decision-tree approach* (Olivatto and Di Lollo; submitted).
 
 The workflow asks two questions about linear erosion (rills and gullies) in urban and peri-urban areas:
 
@@ -85,4 +85,4 @@ Code: MIT (`LICENSE`). Data: CC BY 4.0; please also acknowledge the original sou
 ## Contact
 
 Tatiane Ferreira Olivatto — tatianeolivatto@ufscar.br
-Center for Arts, Humanities and Technology, Federal University of São Carlos (UFSCar), São José do Rio Preto, São Paulo, Brazil.
+Graduate Program in Urban Engineering, Federal University of São Carlos (UFSCar), Brazil.
