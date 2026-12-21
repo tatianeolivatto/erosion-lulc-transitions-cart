@@ -98,8 +98,8 @@ def exploratory(X, y, unit, out):
     rows = []
     for c in X.columns:
         x = X[c].values
-        if x.std() == 0:
-            rows.append((c, np.nan, np.nan, np.nan))
+        if x.std() == 0:  # constant predictor: correlations undefined, no difference between groups
+            rows.append((c, np.nan, np.nan, 1.0))
             continue
         rows.append((c, pearsonr(x, y)[0], spearmanr(x, y)[0],
                      mannwhitneyu(x[y == 1], x[y == 0])[1]))
