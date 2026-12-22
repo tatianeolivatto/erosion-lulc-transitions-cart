@@ -41,7 +41,7 @@ The run takes a few minutes on a laptop. All random procedures use fixed seeds, 
 2. **Exploratory analysis.** Descriptive statistics, Pearson and Spearman correlations with the response, Mann–Whitney U test, and correlations among predictors.
 3. **Tuning and hold-out validation.** Stratified 80/20 split; randomized search (50 candidates, 5-fold cross-validation, recall as selection metric) on the 80% part; evaluation on the 20% hold-out set (confusion matrix, precision, recall, specificity, F1, ROC AUC).
 4. **Interpretation.** Tree plots and Gini importance.
-5. **Additional analyses.** Repeated stratified cross-validation (10 × 5 folds) comparing the 25-class transition model with a model that uses the final-date land cover only and with a model that uses the HCA size only; corrected resampled t-test; bootstrap of AUC differences; permutation importance; stability of the root split.
+5. **Additional analyses.** Repeated stratified cross-validation (10 × 5 folds) comparing the 25-class transition model with a model that uses the final-date land cover only and with a model that uses the HCA size only; corrected resampled t-test; bootstrap of AUC differences; permutation importance; stability of the root split; and a paired comparison of class proportions between the HCA and the buffer at the same sites (`hca_vs_b100_context.csv`).
 
 ## Outputs and the manuscript
 
@@ -53,6 +53,7 @@ The run takes a few minutes on a laptop. All random procedures use fixed seeds, 
 | `tree_*.png`, `importance_*.png`, `gini_importance_*.csv` | Trees and variable importance | Figs. 8–9, Section 3.3 |
 | `repeated_cv_table.csv`, `bootstrap_auc_differences.csv` | Cross-validated comparison of models | Table 4, Section 3.4 |
 | `permutation_importance_*.csv`, `root_split_frequency_*.csv`, `hca_area_by_class.csv` | Importance and stability checks | Section 3.4 |
+| `hca_vs_b100_context.csv` | Paired tests of class proportions, HCA versus buffer | Sections 3.1 and 4.2 |
 | `run_log.txt` | Full console output of the run | – |
 
 ## Using the workflow in another region
@@ -85,5 +86,4 @@ Code: MIT (`LICENSE`). Data: CC BY 4.0; please also acknowledge the original sou
 ## Contact
 
 Tatiane Ferreira Olivatto — tatianeolivatto@ufscar.br
-
-Center for Arts, Humanities and Technology, Federal University of São Carlos (UFSCar), Brazil.
+Graduate Program in Urban Engineering, Federal University of São Carlos (UFSCar), Brazil.
