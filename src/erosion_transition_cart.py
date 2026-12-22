@@ -293,6 +293,32 @@ def additional_analyses(Xs, y, area_hca, fits, out):
     print("\nHCA area by class (ha; 0 = non-erosion, 1 = erosion)\n", st.to_string())
 
 
+def hca_vs_b100_context(X_hca, X_b100, y, out):
+    """Compare the proportion of selected classes between the two units for the same
+    sites. Because each site is measured in both units the data are paired:
+    Wilcoxon signed-rank test (HCA - B100) within erosion and non-erosion sites, and
+    Mann-Whitney U test of the paired differences between erosion and non-erosion
+    sites (does the HCA-buffer difference depend on erosion status?)."""
+    from scipy.stats import wilcoxon
+    rows = []
+    for c in ["FO_FO", "FA_FA", "FA_NV", "NV_NV", "WA_WA", "FA_FO"]:
+        d = (X_hca[c] - X_b100[c]).values
+        r = {"class": c}
+        for g, name in [(1, "erosion"), (0, "non_erosion")]:
+            dd = d[y == g]
+            nz = dd[dd != 0]
+            r[f"{name}_mean_HCA"] = X_hca[c].values[y == g].mean()
+            r[f"{name}_mean_B100"] = X_b100[c].values[y == g].mean()
+            r[f"{name}_mean_diff"] = dd.mean()
+            r[f"{name}_n_nonzero_diff"] = len(nz)
+            r[f"{name}_wilcoxon_p"] = wilcoxon(nz).pvalue if len(nz) else np.nan
+        r["interaction_mannwhitney_p"] = mannwhitneyu(d[y == 1], d[y == 0]).pvalue
+        rows.append(r)
+    tab = pd.DataFrame(rows)
+    tab.to_csv(f"{out}/hca_vs_b100_context.csv", index=False)
+    print("\nHCA vs B100 class proportions (paired tests)\n", tab.round(4).to_string(index=False))
+
+
 # ----------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -318,6 +344,7 @@ def main():
         fits[unit] = tune_and_validate(X, y, unit, args.out)
 
     additional_analyses(Xs, y, area_hca, fits, args.out)
+    hca_vs_b100_context(X_hca, X_b100, y, args.out)
     print(f"\nAll outputs written to: {args.out}/")
 
 
