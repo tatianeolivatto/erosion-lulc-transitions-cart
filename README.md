@@ -86,4 +86,4 @@ Code: MIT (`LICENSE`). Data: CC BY 4.0; please also acknowledge the original sou
 ## Contact
 
 Tatiane Ferreira Olivatto — tatianeolivatto@ufscar.br
-Graduate Program in Urban Engineering, Federal University of São Carlos (UFSCar), Brazil.
+Federal University of São Carlos (UFSCar), Brazil.
